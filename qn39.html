@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Validated Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    form {
+      width: 400px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background-color: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="myForm" onsubmit="return validateForm()">
+    <h2>Registration Form</h2>
+
+    <label>Name</label>
+    <input type="text" id="name">
+    <div class="error" id="nameErr"></div>
+
+    <label>Address</label>
+    <input type="text" id="address">
+    <div class="error" id="addressErr"></div>
+
+    <label>Username</label>
+    <input type="text" id="username">
+    <div class="error" id="usernameErr"></div>
+
+    <label>Email</label>
+    <input type="text" id="email">
+    <div class="error" id="emailErr"></div>
+
+    <label>Password</label>
+    <input type="password" id="password">
+    <div class="error" id="passwordErr"></div>
+
+    <label>Website</label>
+    <input type="text" id="website">
+
+    <label>Phone</label>
+    <input type="text" id="phone">
+    <div class="error" id="phoneErr"></div>
+
+    <label>Gender</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <div class="error" id="genderErr"></div>
+
+    <label>Course</label>
+    <select id="course">
+      <option value="">Select Course</option>
+      <option value="BCA">BCA</option>
+      <option value="BIM">BIM</option>
+      <option value="BIT">BIT</option>
+    </select>
+    <div class="error" id="courseErr"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let valid = true;
+
+      // Clear all errors
+      document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const phone = document.getElementById("phone").value.trim();
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const course = document.getElementById("course").value;
+
+      // b. Name: not empty, no numbers
+      if (!name || /\d/.test(name)) {
+        document.getElementById("nameErr").textContent = "Name must not be empty or contain numbers.";
+        valid = false;
+      }
+
+      // f. Address: not empty
+      if (!address) {
+        document.getElementById("addressErr").textContent = "Address must not be empty.";
+        valid = false;
+      }
+
+      // c. Username: not empty, no spaces/special chars except _
+      if (!username || /[^a-zA-Z0-9_]/.test(username) || /\s/.test(username)) {
+        document.getElementById("usernameErr").textContent = "Username must not contain spaces or special characters (except _).";
+        valid = false;
+      }
+
+      // g. Email: not empty, must contain "@"
+      if (!email || !email.includes("@")) {
+        document.getElementById("emailErr").textContent = "Email must contain '@'.";
+        valid = false;
+      }
+
+      // h. Password: 8+ chars, 1 digit, 1 upper, 1 lower, 1 special
+      const passPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}$/;
+      if (!password || !passPattern.test(password)) {
+        document.getElementById("passwordErr").textContent = "Password must be 8+ chars with digit, upper, lower, and special character.";
+        valid = false;
+      }
+
+      // d. Phone: starts with 98/97/96, only digits
+      if (!phone || !/^(98|97|96)\d{8}$/.test(phone)) {
+        document.getElementById("phoneErr").textContent = "Phone must start with 98/97/96 and be 10 digits.";
+        valid = false;
+      }
+
+      // e. Gender: must be selected
+      if (!gender) {
+        document.getElementById("genderErr").textContent = "Please select a gender.";
+        valid = false;
+      }
+
+      // i. Course: must be selected
+      if (!course) {
+        document.getElementById("courseErr").textContent = "Please select a course.";
+        valid = false;
+      }
+
+      return valid;
+    }
+  </script>
+
+</body>
+</html>

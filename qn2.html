@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alphabetize String</title>
+</head>
+<body>
+  <h2>Alphabetize Letters in a String</h2>
+
+  <input type="text" id="strInput" placeholder="Enter a string">
+  <button onclick="alphabetizeAndShow()">Alphabetize</button>
+
+  <p id="result"></p>
+
+  <script>
+    function alphabetizeString(str) {
+      return str.split('').sort().join('');
+    }
+
+    function alphabetizeAndShow() {
+      const input = document.getElementById("strInput").value;
+      document.getElementById("result").textContent =
+        "Alphabetized: " + alphabetizeString(input);
+    }
+  </script>
+</body>
+</html>

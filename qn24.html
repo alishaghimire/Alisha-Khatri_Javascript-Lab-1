@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Object Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 5px;
+      width: 200px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: teal;
+    }
+  </style>
+</head>
+<body>
+  <h2>Create a Dog Object</h2>
+
+  <form id="dogForm">
+    <label>Name: <input type="text" id="name" required></label>
+    <label>Legs: <input type="number" id="legs" required></label>
+    <label>Color: <input type="text" id="color" required></label>
+    <label>Age: <input type="number" id="age" required></label>
+    <button type="submit">Create Dog</button>
+  </form>
+
+  <p id="output"></p>
+
+  <script>
+    document.getElementById("dogForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // a. Create an empty object
+      const dog = {};
+
+      // b. Print the empty object
+      console.log("Empty dog object:", dog);
+
+      // c. Add properties
+      dog.name = document.getElementById("name").value;
+      dog.legs = parseInt(document.getElementById("legs").value);
+      dog.color = document.getElementById("color").value;
+      dog.age = parseInt(document.getElementById("age").value);
+      dog.bark = function() {
+        return "woof woof";
+      };
+
+      // d. Get and print values
+      console.log("Dog Details:");
+      console.log("Name:", dog.name);
+      console.log("Legs:", dog.legs);
+      console.log("Color:", dog.color);
+      console.log("Age:", dog.age);
+      console.log("Bark:", dog.bark());
+
+      // e. Add new properties
+      dog.breed = "Labrador";
+      dog.getDogInfo = function() {
+        return `${this.name} is a ${this.color} ${this.breed}, ${this.age} years old with ${this.legs} legs.`;
+      };
+
+      console.log("Full Dog Object:", dog);
+      console.log("Dog Info:", dog.getDogInfo());
+
+      // Display result on the page
+      document.getElementById("output").textContent = dog.getDogInfo();
+    });
+  </script>
+</body>
+</html>
